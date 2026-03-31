@@ -1,0 +1,70 @@
+# Project: AI-Powered Resume Architect (MVP)
+
+## 1. Project Vision
+构建一个“AI 副驾驶”式的简历精修工具。通过分析 **Job Description (JD)** 和用户的**长简历（全量经历库）**，参考用户**短简历（风格参考）**，在**预设权威模板**中生成高度适配的简历。
+
+---
+
+## 2. Technical Stack
+- **Frontend**: Next.js 14+ (App Router), Tailwind CSS, shadcn/ui (Essential).
+- **Icons**: Lucide-react.
+- **Backend**: FastAPI (Python).
+- **AI Engine**: Claude 3.5 Sonnet.
+
+---
+
+## 3. UI/UX Design Philosophy (极简主义规范)
+- **Visual Style**: “Consulting-Grade” 审美。高对比度（黑/白/灰），极简线条，禁止过度装饰。
+- **Interactive Logic**: 遵循“先全局、后局部”原则。用户平时感知不到 AI 的存在，仅在需要决策时激活。
+- **Component Source**: 优先使用 `shadcn/ui` 提供的标准组件（如 Dialog, Popover, Button）。
+
+---
+
+## 4. UI Layout & Component Requirements
+
+### 4.1 Stage 1: The "Launchpad" (上传页)
+- **Layout**: 居中布局。
+- **Components**:
+  - **Triple Dropzone**: 三个并排的虚线框，分别标记为 "Target JD", "Long Resume (Database)", "Short Resume (Style Guide)"。
+  - **Auto-Parser**: 文件上传后，框内显示文件名并带有绿色 Check 标记。
+  - **Template Gallery**: 下方展示 3 个缩略图卡片（Consulting, Tech, Minimalist）。
+
+### 4.2 Stage 2: The "Refiner" (交互编辑器)
+这是核心界面，采用**沉浸式画布**设计。
+- **Canvas**: 模拟 A4 纸张比例的居中区域，实时展示简历预览。
+- **Inline Hover Toolbar**: 
+  - 当鼠标滑过某条经历（Bullet Point）时，在该行右侧浮现极简工具栏：`[✨ Optimize] [🔄 Swap] [🗑️]`。
+- **AI Refine View (The Diff)**:
+  - 点击 `✨ Optimize` 后，该行下方滑动展开对比框。
+  - **Left**: 灰色文字（Original）。
+  - **Right**: 黑色加亮文字（AI Suggested）。
+  - **Actions**: `[Accept]` (绿色) / `[Edit]` (描边按钮)。
+- **Ghost Text**: 在未填充区域显示淡淡的提示文字，引导用户输入。
+
+### 4.3 Stage 3: The "Final Check" (导出预览)
+- **Status Indicator**: 右上角显示“1-Page Safety Check”。若文字溢出，进度条变红并提醒“建议精简 10%”。
+- **Primary Action**: 居中的悬浮“Download .docx”按钮。
+
+---
+
+## 5. Interaction States (交互状态定义)
+- **Loading**: 使用 `shadcn` 的 Skeleton 骨架屏模仿简历结构，消除 AI 思考时的焦虑。
+- **Transition**: 简单的 `opacity` 渐变。
+- **Empty State**: 初始状态下，画布背景有淡淡的网格线，像一张干净的坐标纸。
+
+---
+
+## 6. Detailed Workflow (更新版)
+1. **Upload**: 用户上传文件 -> 程序自动进行 Markdown 解析。
+2. [cite_start]**Analysis**: AI 提取短简历风格 [cite: 96] 和 JD 关键词。
+3. **Assemble**: 程序根据模板占位符，预填充一份初稿进入 Canvas。
+4. **Refine**: 用户通过“行内工具栏”进行决策，确认每一条经历的描述。
+5. **Export**: 后端 `docxtpl` 渲染最终 Word 文档。
+
+---
+
+## 7. Implementation Tasks for Claude Code (UI Focus)
+1. **Setup**: 初始化 Next.js 项目并安装 `shadcn/ui` 及 `lucide-react`。
+2. **Layout**: 编写主布局，实现 A4 比例的预览容器。
+3. [cite_start]**Mock Data**: 先用李欣倩的简历数据 [cite: 1, 96] 编写一份 Mock JSON，用于测试前端渲染逻辑。
+4. **Diff Component**: 实现一个美观的文字对比组件，支持高亮增删内容。
